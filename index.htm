@@ -1,86 +1,378 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Medicina</title>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicina</title>
+  <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-    <body>
-    <header>
-        <div class="header">
-          <div class="container">
-            <div class="contact">
-              <i class="fas fa-phone"></i>
-              <span>1-800-555-1234</span>
-            </div>
-            <div class="flag">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg" alt="Flag" />
-              <a href="#">Brazil</a>
-              <img src="data:image/png;base64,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" alt="Flag" />
-              <a href="#">ENGLISH</a>
-            </div>
+<body>
+  <header>
+    <div class="mobileheader ">
+      <div class="phonen">
+        <i class="fa-regular fa-mobile-notch"></i>
+        <h5> 1-800-555-1234</h5>
+      </div>
+      <div class="flags">
+        <div class="flag">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg" alt="Brazil">
+          <h5>PORTUGUES</h5>
+        </div>
+        <div class="flag">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/1200px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="UK">
+          <h5>ENGLISH</h5>
+        </div>
+      </div>
+    </div>
+    <div class="mobileheader2">
+      <img src="https://themezinho.net/medicina/images/logo.png" alt="LOGO">
+      <i class="fa-regular fa-bars"></i>
+    </div>
+    <div class="pcheader">
+      <div class="container">
+        <div class="phonen">
+          <i class="fa-regular fa-mobile-notch"></i>
+          <h5> 1-800-555-1234</h5>
+        </div>
+        <div class="search">
+          <button><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Type a word to find"></button>
+        </div>
+        <div class="flags">
+          <div class="flag">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Flag_of_Brazil.svg" alt="Brazil">
+            <h5>PORTUGUES</h5>
+          </div>
+          <div class="flag">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/1200px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" alt="UK">
+            <h5>ENGLISH</h5>
           </div>
         </div>
-        <div class="headerr">
-          <div class="container">
-            <div class="logo">
-              <img src="https://themezinho.net/medicina/images/logo.png" alt="Logo" />
-            </div>
-            <nav class="pc">
-              <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Medicina</a></li>
-                <li><a href="#">Departments</a></li>
-                <li><a href="#">Doctors</a></li>
-                <li><a href="#">News</a></li>
-                <li><a href="#">FAQ</a></li>
-                <li><a href="#">Contact Us</a></li>
-              </ul>
-            </nav>
-            <div class="mobile">
-              <i class="fas fa-bars"></i>
-            </div>
+      </div>
+    </div>
+    <div class="pcheader2">
+      <div class="container">
+        <img src="https://themezinho.net/medicina/images/logo.png" alt="logo">
+        <nav>
+          <li>Home</li>
+          <li>Medicina</li>
+          <li>Departments</li>
+          <li>Doctors</li>
+          <li>News</li>
+          <li>FAQ</li>
+          <li>Contact Us</li>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="section1">
+        <div class="container">
+          <div class="section1txt">
+            <h1>We have more <u>+100</u><br/> surgens to take care of you</h1>
+            <img src="https://themezinho.net/medicina/images/pulse.png" alt="a">
+            <button>READ MORE | +</button>
           </div>
         </div>
-      </header>
-      <main>
-        <section class="hero">
-          <div class="container">
-            <h1>We have more <span>+100</span><br>surgens to take care of you</h1>
-            <div class="herobtn"></div>
-            <button class="btn">READ MORE</button>
-          </div>
-        </section>
-        <section class="section1">
-            <div class="container">
-              <form class="ctnform">
-                <div class="form-row">
-                  <input type="text" placeholder="Patient name">
-                  <input type="tel" placeholder="Phone number">
-                  <input type="email" placeholder="E-mail">
-                </div>
-                <div class="form-row">
-                  <input type="text" placeholder="mm/dd/yy">
+        <div class="formmobile">
+          <form action="">
+            <div class="formm">
+              Patient name
+              <input type="text" placeholder="Enter name" />
+            </div>
+            <div class="formm">
+              Phone number
+              <input type="tel" placeholder="Enter phone" />
+            </div>
+            <div class="formm">
+              E-mail
+              <input type="email" placeholder="Enter email" />
+            </div>
+            <div class="formm">
+              Select date
+              <input type="date" placeholder="mm/dd/yy" />
+            </div>
+            <div class="formm">
+             Department
+              <select>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Cardiology1</option>
+                <option value="Orthopedics">Cardiology2</option>
+              </select>
+            </div>
+            <div id="form" class="formm radio-group">
+              Male <input type="radio" name="gender" /> 
+              Female <input type="radio" name="gender" /> 
+            </div>
+            <div class="submit-button">
+              <button type="submit">MAKE IT | ></button>
+            </div>
+          </form>
+        </div>
+        <div class="formpc">
+          <form action="">
+            <div class="formbtns">
+              <div class="row">
+                <li>
+                  Patient name <br/>
+                  <input type="text" placeholder="Enter name" />
+                </li>
+                <li>
+                  Phone number <br/>
+                  <input type="tel" placeholder="Enter phone"/>
+                </li>
+                <li>
+                  E-mail <br/>
+                  <input type="email" placeholder="Enter email" />
+                </li>
+              </div>
+              <div class="row">
+                <li>
+                  Select date <br/>
+                  <input type="date" placeholder="mm/dd/yy" />
+                </li>
+                <li>
+                  Department <br/>
                   <select>
-                    <option>Cardiology</option>
-                    <option>Cardiology1</option>
-                    <option>Cardiology2</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Cardiology1">Cardiology1</option>
+                    <option value="Cardiology2">Cardiology2</option>
                   </select>
-                  <div class="gender">
-                    <label class="radio">
-                      <input type="radio" name="gender" checked> Male
-                    </label>
-                    <label class="radio">
-                      <input type="radio" name="gender"> Female
-                    </label>
-                  </div>
-                  <button type="submit" class="makebtn">MAKE IT</button>
+                </li>
+              </div>
+              <hr />
+              <div class="row">
+                <div class="radio">
+                  Male <input type="radio" name="gender" value="male"> 
+                  Female <input type="radio" name="gender" value="female"> 
                 </div>
-              </form>
+                <div class="submit">
+                  <button type="submit">MAKE IT | ></button>
+                </div>
+              </div>
             </div>
-          </section>
-      </main>
-    </body>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="section2">
+          <div class="head">
+            <h1>Specialities</h1>
+            <img src="https://themezinho.net/medicina/images/pulse.png" alt="a">
+            <p>Consectetuer adipiscing elit, sed diam nonummy</p>
+          </div>
+          <div class="icons">
+            <div class="icon">
+              <img src="https://themezinho.net/medicina/images/icon2.png" alt="icon">
+              <h3>CARDIOLOGY</h3>
+              <p>Consectetuer adipiscing elity</p>
+            </div>
+            <div class="icon">
+              <img src="https://themezinho.net/medicina/images/icon1.png" alt="icon">
+              <h3>OPHTHALMOLOGY</h3>
+              <p>Consectetuer adipiscing elity</p>
+            </div>
+            <div class="icon">
+              <img src="https://themezinho.net/medicina/images/icon3.png" alt="icon">
+              <h3>NEUROLOGY</h3>
+              <p>Consectetuer adipiscing elity</p>
+            </div>
+            <div class="icon">
+              <img src=https://themezinho.net/medicina/images/icon4.png" alt="icon">
+              <h3>DERMATOLOGY</h3>
+              <p>Consectetuer adipiscing elity</p>
+            </div>
+          </div>
+          <div class="clcforall">
+            <button>CLICK FOR ALL | +</button>
+          </div>
+        </div>    
+      </div>
+    </section>
+    <div class="container">
+      <div class="section3">
+        <div class="blok">
+          <div class="blok-icon">
+            <img src="https://themezinho.net/medicina/images/icon1.png" alt="a">
+            <h3>LAB SCHEDULE</h3><hr/>
+            <p>Call emergency number for emergency service.</p>
+          </div>
+          <button>ABOUT MORE</button>
+        </div>
+        <div class="blok1">
+          <div class="blok-icon">
+            <img src="https://themezinho.net/medicina/images/icon2.png" alt="a">
+            <h3>CHECK UP</h3><hr/>
+            <p>Call emergency number for emergency service.</p>
+          </div>
+          <button>ABOUT MORE</button>
+        </div>
+        <div class="blok2">
+          <div class="blok-icon">
+            <img src="https://themezinho.net/medicina/images/icon3.png" alt="a">
+            <h3>OTHER CLINICS</h3><hr/>
+            <p>Call emergency number for emergency service.</p>
+          </div>
+          <button>ABOUT MORE</button>
+        </div>
+      </div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section4">
+          <div class="head">
+            <h1>Latest news</h1>
+            <img src="https://themezinho.net/medicina/images/pulse.png" alt="a">
+            <p>Consectetuer adipiscing elit, sed diam nonummy</p>
+          </div>
+          <div class="articles">
+            <div class="article">
+              <img src="https://themezinho.net/medicina/images/image8.jpg" alt="a">
+              <h1>SPECIAL THREATMENT</h1><hr/>
+              <h5>Posted 2nd March by George Washington</h5>
+              <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using, making it look like readable English.</p>
+              <button>READ MORE</button>
+            </div>
+            <div class="article">
+              <img src="https://themezinho.net/medicina/images/image9.jpg" alt="a">
+              <h1>DISEASE CENTER</h1><hr/>
+              <h5>Posted 2nd March by George Washington</h5>
+              <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using, making it look like readable English.</p>
+              <button>READ MORE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section5">
+        <div class="hero">
+          <div class="herotxt">
+            <img src="https://themezinho.net/medicina/images/icon4.png" alt="a">
+            <h1>HEALTHY WEEKEND CHECK UP</h1>
+            <p>Combine your Check - up in Our Hospital with refreshing Bosphorus tour in Istanbul!</p>
+            <button>READ MORE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="section6">
+      <div class="head">
+        <h1>Gallery</h1>
+        <img src="https://themezinho.net/medicina/images/pulse.png" alt="a">
+        <p>Consectetuer adipiscing elit, sed diam nonummy</p>
+      </div>
+      <div class="images">
+        <div class="image">
+          <img src="https://themezinho.net/medicina/images/image3.jpg" alt="a">
+        </div>
+        <div class="image">
+          <img src="https://themezinho.net/medicina/images/image6.jpg" alt="a">
+        </div>
+        <div class="image">
+          <img src="https://themezinho.net/medicina/images/image1.jpg" alt="a">
+        </div>
+        <div class="image">
+          <img src="https://themezinho.net/medicina/images/image6.jpg" alt="a">
+        </div>
+      </div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section7">
+          <div class="head">
+            <h1>Latest news</h1>
+            <img src="https://themezinho.net/medicina/images/pulse.png" alt="a">
+            <p>Consectetuer adipiscing elit, sed diam nonummy</p>
+          </div>
+          <div class="cards2">
+            <div class="card2">
+              <div class="cardimg">
+                <img src="https://themezinho.net/medicina/images/image4.jpg" alt="a">
+              </div>
+              <div class="cardtxt">
+                <h3>DENTAL</h3>
+                <p>You need a doctor urgently outside of medicenter opening hours.</p>
+                <button>READ MORE</button>
+              </div>
+            </div>
+            <div class="card2">
+              <div class="cardimg">
+                <img src="https://themezinho.net/medicina/images/image6.jpg" alt="a">
+              </div>
+              <div class="cardtxt">
+                <h3>DENTAL</h3>
+                <p>You need a doctor urgently outside of medicenter opening hours.</p>
+                <button>READ MORE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <footer class="footer">
+      <div class="footcont">
+          <div class="brnd">
+              <div class="footlogo">
+                <img src="https://themezinho.net/medicina/images/logo-white.png" alt="">
+              </div>
+              <p>Copyright © 2014, Medicina</p>
+          </div>
+          <div>
+              <h4 class="coltitle">NEWSLETTER</h4>
+              <hr class="hr">
+              <p>Sed diam nonummy nibh euismod tincidunt !</p>
+              <form class="form">
+                  <input type="email" placeholder="Type your e-mail">
+              </form>
+              <button class="join">JOIN US</button>
+          </div>
+  
+          <div class="links">
+              <h4>Navigation</h4>
+              <hr class="hr">
+              <ul>
+                  <li><a href="#">Home</a></li>
+                  <li><a href="#">Medicina</a></li>
+                  <li><a href="#">Departments</a></li>
+                  <li><a href="#">Doctors</a></li>
+                  <li><a href="#">News</a></li>
+                  <li><a href="#">Faq</a></li>
+                  <li><a href="#">Contact us</a></li>
+              </ul>
+          </div>
+  
+          <div class="links">
+              <h4>Our Sercices</h4>
+              <hr class="hr">
+              <ul>
+                  <li><a href="#">Cardiovascular</a></li>
+                  <li><a href="#">Ophthalmology</a></li>
+                  <li><a href="#">Dermatology</a></li>
+                  <li><a href="#">General Surgery</a></li>
+                  <li><a href="#">Consultative</a></li>
+                  <li><a href="#">Diagnostic</a></li>
+              </ul>
+          </div>
+  
+          <div class="links">
+              <h4>Social Medicana</h4>
+              <hr class="hr">
+              <ul>
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Twitter</a></li>
+                  <li><a href="#">Google Plus</a></li>
+                  <li><a href="#">Linkedin</a></li>
+              </ul>
+          </div>
+  
+      </div>
+  </footer>
+  </footer>
+</body>
 </html>
